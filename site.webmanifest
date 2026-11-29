@@ -1,7 +1,7 @@
 {
   "name": "ziGO - Soluciones en Movimiento",
   "short_name": "ziGO",
-  "description": "Optometría profesional con la Dra. Escarlet Alcocer, exámenes de la vista en sitio y a domicilio, armazones, pupilentes y probador virtual con IA en CDMX.",
+  "description": "Optometría profesional con la Opt. Escarlet Alcocer, exámenes de la vista en sitio y a domicilio, armazones, pupilentes y probador virtual con IA en CDMX.",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",

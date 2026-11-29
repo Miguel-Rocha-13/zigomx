@@ -757,15 +757,15 @@ window.addEventListener('resize', () => {
 });
 
 function inicializarWidgetRedes() {
-    const mensaje = 'Hola Dra. Escarlet, vengo de la página de ziGO y me gustaría agendar una cita.';
+    const mensaje = 'Hola Opt. Escarlet, vengo de la página de ziGO y me gustaría agendar una cita.';
     const widget = crearWidgetFlotante({
         id: 'widget-redes',
         icono: 'fa-comment-dots',
         etiqueta: 'Mensajes, redes sociales y buzón de quejas',
         claseMenu: 'lista-redes',
         contenido: `
-            <a href="${urlWhatsApp(mensaje)}" target="_blank" rel="noopener noreferrer" class="globo-red"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp · Dra. Escarlet</a>
-            <a href="${urlTelegram()}" target="_blank" rel="noopener noreferrer" class="globo-red"><i class="fab fa-telegram" aria-hidden="true"></i> Telegram · Dra. Escarlet</a>
+            <a href="${urlWhatsApp(mensaje)}" target="_blank" rel="noopener noreferrer" class="globo-red"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp · Opt. Escarlet</a>
+            <a href="${urlTelegram()}" target="_blank" rel="noopener noreferrer" class="globo-red"><i class="fab fa-telegram" aria-hidden="true"></i> Telegram · Opt. Escarlet</a>
             <a href="tel:+${CONFIG_ZIGO.whatsapp.replace(/^521/, '52')}" class="globo-red"><i class="fas fa-phone" aria-hidden="true"></i> Llamar ${CONFIG_ZIGO.telefono}</a>
             <button type="button" class="globo-red globo-queja" data-abrir-buzon><i class="fas fa-comment-medical" aria-hidden="true"></i> Quejas y sugerencias</button>
             <a href="https://instagram.com" data-red="Instagram" target="_blank" rel="noopener noreferrer" class="globo-red"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a>
@@ -831,7 +831,7 @@ function inicializarBuscador() {
         armasones: 'Armazones', armason: 'Armazones', lentes: 'Lentes', sita: 'Cita', ajenda: 'Agenda',
         eksamen: 'Examen de la vista', bista: 'Examen de la vista', presio: 'Precios', kosto: 'Costos',
         promosion: 'Promociones', yamar: 'Llamar', wasap: 'WhatsApp', ubikasion: 'Ubicación', direksion: 'Dirección',
-        doktora: 'Dra. Escarlet Alcocer', eskarlet: 'Dra. Escarlet Alcocer', keja: 'Quejas y sugerencias'
+        doktora: 'Opt. Escarlet Alcocer', eskarlet: 'Opt. Escarlet Alcocer', keja: 'Quejas y sugerencias'
     };
 
     const indice = [
@@ -840,7 +840,7 @@ function inicializarBuscador() {
         { titulo: 'Recomendación IA · Tu lente ideal', desc: 'Descubre qué forma de armazón favorece a tu tipo de rostro.', url: 'pages/probador.html', tags: 'recomendacion ia asesor rostro cara ovalada redonda cuadrada foto camara probador' },
         { titulo: 'Agendar examen de la vista', desc: 'Elige fecha y hora en consultorio o a domicilio.', url: 'pages/agenda.html', tags: 'cita agendar examen vista horario domicilio consultorio ubicacion direccion mapa' },
         { titulo: 'Experiencias en consulta', desc: 'Así es la atención paso a paso.', url: 'pages/experiencias.html', tags: 'experiencias fotos pacientes consulta proceso' },
-        { titulo: 'Nosotros · Dra. Escarlet Alcocer', desc: 'Nuestra especialista, misión, valores y buzón de quejas.', url: 'pages/nosotros.html', tags: 'nosotros mision vision valores doctora escarlet alcocer quejas sugerencias' },
+        { titulo: 'Nosotros · Opt. Escarlet Alcocer', desc: 'Nuestra especialista, misión, valores y buzón de quejas.', url: 'pages/nosotros.html', tags: 'nosotros mision vision valores doctora escarlet alcocer quejas sugerencias' },
         { titulo: 'Legal y privacidad', desc: 'Aviso de privacidad, uso de cámara y términos del sitio.', url: 'pages/legal.html', tags: 'legal privacidad datos personales terminos aviso camara' },
         ...CATALOGO_ARMAZONES.map(a => ({
             titulo: `Armazón ${a.nombre}`, desc: `${a.material} · ${a.forma}. Pruébatelo en línea.`,
@@ -859,7 +859,7 @@ function inicializarBuscador() {
         const resultados = indice.filter(i => coincideDifuso(texto, `${i.titulo} ${i.desc} ${i.tags}`));
         ZigoAnalitica.enviar('busqueda', texto.toLowerCase(), resultados.length);
 
-        const saludo = 'Hola Dra. Escarlet, visité la página de ziGO y me gustaría agendar una cita o solicitar información de costos.';
+        const saludo = 'Hola Opt. Escarlet, visité la página de ziGO y me gustaría agendar una cita o solicitar información de costos.';
         let html = '';
         if (sugerencias.length) {
             html += `<div class="caja-sugerencia"><i class="fas fa-magic" aria-hidden="true"></i> ¿Quisiste decir <strong>${escaparHTML(sugerencias.join(', '))}</strong>?</div>`;
@@ -867,7 +867,7 @@ function inicializarBuscador() {
         if (pideContacto || !resultados.length) {
             html += `
                 <div class="caja-contacto">
-                    <strong><i class="fas fa-user-md" aria-hidden="true"></i> Atención directa · Dra. Escarlet Alcocer</strong>
+                    <strong><i class="fas fa-user-md" aria-hidden="true"></i> Atención directa · Opt. Escarlet Alcocer</strong>
                     <p>Para citas, costos y promociones vigentes escríbenos o llama al <strong>${CONFIG_ZIGO.telefono}</strong>.</p>
                     <div class="acciones-contacto">
                         <a href="${urlWhatsApp(saludo)}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
@@ -2268,7 +2268,7 @@ function inicializarAgenda() {
 
     function cargarCalendario() {
         if (typeof Bookings === 'undefined') {
-            calendario.innerHTML = `<p class="alerta-aviso">No se pudo cargar el calendario. <a href="${urlWhatsApp('Hola Dra. Escarlet, quiero agendar un examen de la vista.')}" target="_blank" rel="noopener noreferrer"><strong>Agenda por WhatsApp</strong></a>.</p>`;
+            calendario.innerHTML = `<p class="alerta-aviso">No se pudo cargar el calendario. <a href="${urlWhatsApp('Hola Opt. Escarlet, quiero agendar un examen de la vista.')}" target="_blank" rel="noopener noreferrer"><strong>Agenda por WhatsApp</strong></a>.</p>`;
             return;
         }
         const notas = encodeURIComponent(datosDeLaCita().map(([campo, valor]) => `${campo}: ${valor}`).join(' | '));
@@ -2856,7 +2856,7 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
             autor: "Escorpion mike (Escorpion13)",
-            comentario: "Excelente atención por parte de la Dra. Escarlet. Me sentí muy cómodo durante el examen; explica todo a detalle, resuelve cada duda con paciencia y los precios son muy accesibles. ¡Totalmente recomendada!",
+            comentario: "Excelente atención por parte de la Opt. Escarlet. Me sentí muy cómodo durante el examen; explica todo a detalle, resuelve cada duda con paciencia y los precios son muy accesibles. ¡Totalmente recomendada!",
             fecha: "Reseña verificada en Google"
         },
         {
@@ -3002,4 +3002,113 @@ document.addEventListener("DOMContentLoaded", () => {
         .catch(() => {
             // Si falla la red, mantiene las tarjetas renderizadas
         });
+});
+
+/*============================================================
+    GALERÍA DE REFERENCIAS
+============================================================*/
+
+class Gallery {
+    constructor(config) {
+        this.root = document.querySelector(config.root);
+        if (!this.root) return;
+
+        this.items = this.root.querySelectorAll(config.item);
+        this.lightbox = document.querySelector(config.lightbox);
+        if (!this.lightbox) return;
+
+        this.modal = this.lightbox.querySelector(config.modal);
+        this.config = config;
+
+        this.addCustomAttribute();
+        this.initEventListener();
+    }
+
+    addCustomAttribute() {
+        for (let i = 0; i < this.items.length; i++) {
+            const next = (i === this.items.length - 1) ? 0 : i + 1;
+            const back = (i === 0) ? this.items.length - 1 : i - 1;
+            this.items[i].setAttribute('data-next_item', next);
+            this.items[i].setAttribute('data-back_item', back);
+        }
+    }
+
+    initEventListener() {
+        this.items.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = this.getImg(item);
+                this.showLightbox(
+                    img.getAttribute('src'),
+                    img.getAttribute('alt') || 'Documento de referencia',
+                    item.dataset.next_item,
+                    item.dataset.back_item
+                );
+            });
+        });
+
+        this.lightbox.addEventListener('click', (e) => {
+            if (e.target === this.lightbox || e.target.closest(`.${this.config.controls.close}`)) {
+                this.closeLightbox();
+            } else if (e.target.closest(`.${this.config.controls.back}`)) {
+                this.changeImg(false);
+            } else if (e.target.closest(`.${this.config.controls.next}`)) {
+                this.changeImg(true);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!this.lightbox.classList.contains(this.config.showLightbox)) return;
+            if (e.key === 'Escape') this.closeLightbox();
+            if (e.key === 'ArrowRight') this.changeImg(true);
+            if (e.key === 'ArrowLeft') this.changeImg(false);
+        });
+    }
+
+    getImg(item) {
+        return item.querySelector(this.config.galleryImgClass);
+    }
+
+    showLightbox(imgSrc, imgAlt, nextItem, backItem) {
+        this.lightbox.classList.add(this.config.showLightbox);
+        document.body.style.overflow = 'hidden';
+        this.addImgModal(imgSrc, imgAlt, nextItem, backItem);
+    }
+
+    closeLightbox() {
+        this.lightbox.classList.remove(this.config.showLightbox);
+        document.body.style.overflow = '';
+    }
+
+    addImgModal(imgSrc, imgAlt, nextItem, backItem) {
+        this.modal.setAttribute('data-next_item', nextItem);
+        this.modal.setAttribute('data-back_item', backItem);
+        const imgModal = this.modal.querySelector(this.config.modalImgClass);
+        imgModal.setAttribute('src', imgSrc);
+        imgModal.setAttribute('alt', imgAlt);
+    }
+
+    changeImg(isNext) {
+        const indexItem = isNext ? this.modal.dataset.next_item : this.modal.dataset.back_item;
+        const item = this.items[indexItem];
+        const img = this.getImg(item);
+        this.addImgModal(
+            img.getAttribute('src'),
+            img.getAttribute('alt') || 'Documento de referencia',
+            item.dataset.next_item,
+            item.dataset.back_item
+        );
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    new Gallery({
+        root: '.root',
+        item: '.gallery__item',
+        galleryImgClass: '.gallery__img',
+        lightbox: '.gallery-lightbox',
+        showLightbox: 'show',
+        modal: '.gallery-lightbox__modal',
+        modalImgClass: '.gallery-lightbox__img',
+        controls: { close: 'icon-close', next: 'icon-next', back: 'icon-back' }
+    });
 });
